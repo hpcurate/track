@@ -22,6 +22,7 @@
     --amber:#f4c25c;
     --red:#f47174;
     --card:#161616;
+    --card2:#1c1c1c;
     --line:#242424;
     --mono:'JetBrains Mono',monospace;
     --disp:'Syne',sans-serif;
@@ -33,55 +34,133 @@
     padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 40px);
     -webkit-font-smoothing:antialiased;
   }
-  .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
+  .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
   .brand{font-family:var(--disp);font-weight:800;letter-spacing:.5px;font-size:15px}
   .brand b{color:var(--acc)}
   .sub{font-size:10px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
 
-  .hero{text-align:center;margin:8px 0 22px}
+  .secLabel{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;
+    margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+  .secLabel em{font-style:normal;color:var(--dimmer)}
+
+  /* ---- hero ---- */
+  .hero{text-align:center;margin:8px 0 20px}
   .count{font-family:var(--disp);font-weight:800;font-size:84px;line-height:.9;letter-spacing:-2px}
   .count .of{color:var(--dimmer);font-size:30px;vertical-align:super}
   .heroLabel{font-size:10px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-top:10px}
-
   .pill{display:inline-block;margin-top:16px;padding:7px 16px;border-radius:30px;font-size:11px;
     letter-spacing:1px;text-transform:uppercase;font-weight:700;border:1px solid currentColor}
   .pill.g{color:var(--green)} .pill.a{color:var(--amber)} .pill.r{color:var(--red)} .pill.n{color:var(--dim)}
 
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:24px 0 26px}
+  .split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0 0}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .chip .v{font-family:var(--disp);font-weight:800;font-size:15px}
+  .chip .k{font-size:8px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-top:4px}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0 0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center}
   .stat .v{font-family:var(--disp);font-weight:800;font-size:21px}
   .stat .k{font-size:9px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-top:5px;line-height:1.3}
-  .stat .v.acc{color:var(--acc)}
+  .stat .v.acc{color:var(--acc)} .stat .v.g{color:var(--green)} .stat .v.a{color:var(--amber)} .stat .v.r{color:var(--red)}
 
-  .chartWrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px 10px;margin-bottom:26px}
-  .chartHead{display:flex;gap:16px;font-size:9px;letter-spacing:1px;color:var(--dim);text-transform:uppercase;padding:0 6px 12px;flex-wrap:wrap}
+  /* ---- squeeze ---- */
+  .squeeze{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin-top:10px}
+  .sqTitle{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:12px}
+  .sqRow{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+  .sqRow:first-of-type{border-top:none;padding-top:0}
+  .sqRow .l{font-size:11px;color:var(--fg)}
+  .sqRow .l s{display:block;color:var(--dim);font-size:9.5px;letter-spacing:.5px;text-decoration:none;margin-top:3px}
+  .sqRow .r{font-family:var(--disp);font-weight:800;font-size:17px;white-space:nowrap;padding-left:12px}
+  .sqRow .r small{font-family:var(--mono);font-weight:400;font-size:9px;color:var(--dim);letter-spacing:1px}
+  .sqNote{font-size:10px;line-height:1.6;color:var(--dim);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .sqNote b{color:var(--amber);font-weight:400}
+
+  /* ---- chart ---- */
+  .chartWrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px 10px;margin-top:10px}
+  .chartHead{display:flex;gap:14px;font-size:9px;letter-spacing:1px;color:var(--dim);text-transform:uppercase;padding:0 6px 12px;flex-wrap:wrap}
   .chartHead span{display:flex;align-items:center;gap:6px}
   .swatch{width:14px;height:0;border-top-width:2px;border-top-style:solid;display:inline-block}
   svg{width:100%;height:auto;display:block}
 
-  .logRow{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
-  .stepper{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;flex:1;overflow:hidden}
-  .stepper button{background:none;border:none;color:var(--fg);font-family:var(--disp);font-size:26px;font-weight:800;width:58px;cursor:pointer}
-  .stepper button:active{color:var(--acc)}
-  .stepper .num{flex:1;text-align:center;font-family:var(--disp);font-weight:800;font-size:30px}
-  .stepper .numlabel{display:block;font-family:var(--mono);font-size:8px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;font-weight:400;margin-top:2px}
-  .logBtn{background:var(--acc);color:#0e0e0e;border:none;border-radius:14px;font-family:var(--disp);font-weight:800;
-    font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:0 22px;cursor:pointer}
-  .logBtn:active{filter:brightness(.9)}
+  /* ---- milestones ---- */
+  .mile{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:12px;gap:10px}
+  .mile.hot{border-color:var(--amber)}
+  .mile.past{opacity:.4}
+  .mile .ml{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .mile .mn{letter-spacing:.5px}
+  .mile .md{font-size:9.5px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+  .mile .mr{font-family:var(--disp);font-weight:800;font-size:14px;white-space:nowrap;text-align:right}
+  .mile .mr small{display:block;font-family:var(--mono);font-weight:400;font-size:8.5px;color:var(--dim);letter-spacing:1px;margin-top:2px}
+  .mile.hot .mr{color:var(--amber)}
 
-  .weeks{margin-top:8px}
-  .weeksHead{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
-  .wk{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--card);
-    border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:13px}
-  .wk .wknum{color:var(--dim);font-size:11px;letter-spacing:1px}
-  .wk .wkval{font-family:var(--disp);font-weight:700}
-  .wk .del{background:none;border:none;color:var(--dimmer);font-size:18px;cursor:pointer;padding:0 4px}
-  .wk .del:active{color:var(--red)}
-  .empty{text-align:center;color:var(--dim);font-size:12px;padding:20px 0;line-height:1.6}
+  /* ---- next up ---- */
+  .next{background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:14px 14px 8px;margin-bottom:7px}
+  .nextRow{display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--line)}
+  .nextRow:first-of-type{border-top:none}
+  .nextRow .nt{flex:1;font-size:11.5px;line-height:1.4;min-width:0}
+  .nextRow .nm{font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
 
-  .reset{display:block;margin:30px auto 0;background:none;border:none;color:var(--dimmer);
+  /* ---- curriculum ---- */
+  .lvl{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+  .lvl.done{border-color:rgba(110,231,168,.3)}
+  .lvlHead{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;user-select:none}
+  .lvlHead .lh{flex:1;min-width:0}
+  .lvlHead .ln{font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+  .lvlHead .lc{font-size:9.5px;color:var(--dim);letter-spacing:1px;margin-top:5px}
+  .lvlHead .lx{color:var(--dimmer);font-size:13px;transition:transform .15s}
+  .lvl.open .lvlHead .lx{transform:rotate(90deg)}
+  .bar{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .2s}
+  .lvl.done .bar i{background:var(--green)}
+  .lvlBody{display:none;padding:0 14px 10px}
+  .lvl.open .lvlBody{display:block}
+
+  .phase{font-size:8.5px;letter-spacing:2px;color:var(--acc);text-transform:uppercase;
+    margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--line);opacity:.8}
+  .dom{font-size:9px;letter-spacing:1.3px;color:var(--dim);text-transform:uppercase;margin:12px 0 4px;line-height:1.4}
+  .row{display:flex;align-items:flex-start;gap:11px;padding:7px 0;cursor:pointer;user-select:none}
+  .tick{width:17px;height:17px;border:1.5px solid var(--dimmer);border-radius:5px;flex:0 0 auto;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:.12s}
+  .row.on .tick{background:var(--acc);border-color:var(--acc);color:#0e0e0e}
+  .row.on.ex .tick{background:var(--amber);border-color:var(--amber)}
+  .row .t{flex:1;font-size:11.5px;line-height:1.45;min-width:0}
+  .row.on .t{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--dimmer)}
+  .badge{display:inline-block;font-size:8px;letter-spacing:1px;text-transform:uppercase;
+    border:1px solid var(--amber);color:var(--amber);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+  .when{font-size:9px;color:var(--dimmer);letter-spacing:1px;flex:0 0 auto;margin-top:2px;padding:2px 4px}
+  .when:active{color:var(--acc)}
+
+  /* ---- settings ---- */
+  .set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+  .setRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .setRow:first-child{border-top:none}
+  .setRow .sl{font-size:11px}
+  .setRow .sl s{display:block;color:var(--dim);font-size:9px;letter-spacing:.5px;text-decoration:none;margin-top:3px}
+  .setRow input[type=date],.setRow input[type=number]{
+    background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--fg);
+    font-family:var(--mono);font-size:11px;padding:7px 9px;width:135px;text-align:right}
+  .setRow input[type=number]{width:64px}
+  .setRow input[type=range]{width:120px;accent-color:var(--acc)}
+  .rangeWrap{display:flex;align-items:center;gap:9px}
+  .rangeWrap b{font-family:var(--disp);font-size:12px;width:34px;text-align:right}
+
+  .btnRow{display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);
+    font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 8px;cursor:pointer}
+  .btn:active{border-color:var(--acc);color:var(--acc)}
+  .reset{display:block;margin:26px auto 0;background:none;border:none;color:var(--dimmer);
     font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
   .reset:active{color:var(--red)}
+  .legacy{background:var(--card);border:1px solid var(--amber);border-radius:12px;padding:12px 14px;
+    font-size:10px;line-height:1.6;color:var(--dim);margin-bottom:18px;display:none}
+  .legacy b{color:var(--amber);font-weight:400}
+  .legacy button{background:none;border:none;color:var(--dimmer);font-family:var(--mono);font-size:9px;
+    letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:8px;padding:0}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card2);
+    border:1px solid var(--line);border-radius:30px;padding:10px 20px;font-size:11px;letter-spacing:.5px;
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+  .toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -90,155 +169,546 @@
     <div class="sub">Électricien</div>
   </div>
 
+  <div class="legacy" id="legacy"></div>
+
   <div class="hero">
-    <div class="count"><span id="cum">2</span><span class="of">/46</span></div>
-    <div class="heroLabel">cours theory complete</div>
-    <div id="pill" class="pill n">Log your first week</div>
+    <div class="count"><span id="cum">0</span><span class="of" id="totalOf">/54</span></div>
+    <div class="heroLabel">of the plan complete</div>
+    <div id="pill" class="pill n">Tick your first topic</div>
+  </div>
+
+  <div class="split">
+    <div class="chip"><div class="v" id="cTheory">0</div><div class="k">theory</div></div>
+    <div class="chip"><div class="v" id="cPrac">0</div><div class="k">bench</div></div>
+    <div class="chip"><div class="v" id="cPse">—</div><div class="k">PSE</div></div>
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="v acc" id="pace">—</div><div class="k">cours / week</div></div>
+    <div class="stat"><div class="v acc" id="pace">—</div><div class="k">topics / week</div></div>
     <div class="stat"><div class="v" id="finish">—</div><div class="k">projected finish</div></div>
-    <div class="stat"><div class="v" id="needed">—</div><div class="k">need / wk for Nov</div></div>
+    <div class="stat"><div class="v" id="needed">—</div><div class="k">need / week</div></div>
   </div>
 
+  <div class="squeeze">
+    <div class="sqTitle">The January squeeze</div>
+    <div class="sqRow">
+      <div class="l">Clear everything before the internship<s id="sqPreW">—</s></div>
+      <div class="r" id="sqPre">—<small>/wk</small></div>
+    </div>
+    <div class="sqRow">
+      <div class="l">Finish in time to revise for the exam<s id="sqReqW">—</s></div>
+      <div class="r" id="sqReq">—<small>/wk</small></div>
+    </div>
+    <div class="sqRow">
+      <div class="l">Where you'd be on the day you start<s>at your current pace</s></div>
+      <div class="r" id="sqAt">—</div>
+    </div>
+    <div class="sqNote" id="sqNote"></div>
+  </div>
+
+  <div class="secLabel"><span>Trajectory</span><span id="trajRange"></span></div>
   <div class="chartWrap">
     <div class="chartHead">
-      <span><i class="swatch" style="border-color:var(--acc)"></i>You</span>
-      <span><i class="swatch" style="border-color:var(--green);border-top-style:dashed"></i>Oct target</span>
-      <span><i class="swatch" style="border-color:var(--amber);border-top-style:dashed"></i>Nov target</span>
+      <span><i class="swatch" style="border-color:var(--acc)"></i>Done</span>
+      <span><i class="swatch" style="border-color:var(--acc);border-top-style:dashed"></i>Projected</span>
+      <span><i class="swatch" style="border-color:var(--green);border-top-style:dashed"></i>Required</span>
     </div>
-    <svg id="chart" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"></svg>
+    <svg id="chart" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
 
-  <div class="logRow">
-    <div class="stepper">
-      <button id="minus">–</button>
-      <div class="num"><span id="wkInput">1</span><span class="numlabel">this week</span></div>
-      <button id="plus">+</button>
+  <div class="secLabel"><span>Milestones</span></div>
+  <div id="miles"></div>
+
+  <div class="secLabel"><span>Next up</span><em>as fast as possible</em></div>
+  <div class="next" id="next"></div>
+
+  <div class="secLabel"><span>The plan</span><em id="planCount"></em></div>
+  <div id="levels"></div>
+
+  <div class="secLabel"><span>Also required</span></div>
+  <div class="lvl open" id="extras">
+    <div class="lvlBody" style="padding-top:12px">
+      <div class="row" id="pseRow"><div class="tick">✓</div><div class="t">PSE — Prévention Santé Environnement<span class="badge">subject</span><div class="nm" style="font-size:9px;color:var(--dim);letter-spacing:1px;margin-top:4px">Separately examined. Its own band in the plan, no topic list.</div></div></div>
+      <div class="dom" style="margin-top:14px">Révisions avant examen — every level</div>
+      <div style="font-size:10.5px;line-height:1.7;color:var(--dim);padding-bottom:6px">
+        + Apprendre les termes et schémas spécifiques à l'électricien<br>
+        + Maîtriser les techniques évoquées<br>
+        + Réaliser les entraînements et les évaluations de fin de niveau
+      </div>
     </div>
-    <button class="logBtn" id="log">Log week</button>
   </div>
 
-  <div class="weeks">
-    <div class="weeksHead"><span>Weekly log</span><span id="totalWeeks"></span></div>
-    <div id="weekList"></div>
+  <div class="secLabel"><span>Dates</span></div>
+  <div class="set">
+    <div class="setRow">
+      <div class="sl">Exam<s>CAP Électricien, mid-May</s></div>
+      <input type="date" id="setExam">
+    </div>
+    <div class="setRow">
+      <div class="sl">Internship starts<s>throughput drops from here</s></div>
+      <input type="date" id="setStageStart">
+    </div>
+    <div class="setRow">
+      <div class="sl">Internship ends<s>Jan–June, or 3 months minimum</s></div>
+      <input type="date" id="setStageEnd">
+    </div>
+    <div class="setRow">
+      <div class="sl">Revision buffer<s>weeks of pure revision before the exam</s></div>
+      <input type="number" id="setRev" min="0" max="16" step="1">
+    </div>
+    <div class="setRow">
+      <div class="sl">Applications lead<s>weeks before the start you must apply</s></div>
+      <input type="number" id="setLead" min="0" max="30" step="1">
+    </div>
+    <div class="setRow">
+      <div class="sl">Pace while working<s>fraction of your current pace</s></div>
+      <div class="rangeWrap"><input type="range" id="setFactor" min="0" max="100" step="5"><b id="setFactorV">40%</b></div>
+    </div>
+  </div>
+
+  <div class="btnRow">
+    <button class="btn" id="btnExport">Export</button>
+    <button class="btn" id="btnImport">Import</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
   </div>
 
   <button class="reset" id="reset">Reset all data</button>
+  <div class="toast" id="toast"></div>
 
 <script>
-/* ---- model ----
-   Baseline: 2 cours already done before tracking (1.1 + 1.2).
-   Total theory cours = 46.
-   Week 0 anchor = 2026-06-01. One log = one elapsed week.
-   Targets: cumulative 46 by Oct 31 (~wk22) and Nov 30 (~wk26). */
-const TOTAL=46, BASE=2, START=new Date('2026-06-01T00:00:00');
-const WK_OCT=22, WK_NOV=26;
-const KEY='capTracker.weeks.v1';
+/* ═══════════════════════════════════════════════════════════════════════
+   CURRICULUM — transcribed from learn/plan_cap_elec.pdf
+   5 levels × 3 phases × 16 domains = 54 topics (44 theory + 10 bench).
+   PSE is a band of its own in level 4 with no topic list, so it is tracked
+   separately below rather than diluting the 54.
+   ═══════════════════════════════════════════════════════════════════════ */
+const PHASES={
+  real:"Réalisation d'une installation",
+  mes :"Mise en service d'une installation",
+  main:"Maintenance d'une installation"
+};
+const C=[
+  // ── LEVEL 1 ────────────────────────────────────────────────────────────
+  [1,'real',"Bases de l'électricité","Les circuits électriques"],
+  [1,'real',"Bases de l'électricité","Les moyens de productions électriques et son transport"],
+  [1,'real',"Bases de l'électricité","Les grandeurs électriques de base et lois fondamentales"],
+  [1,'real',"Lecture et compréhension des documents techniques","Lecture et interprétation des plans et schémas électriques"],
+  [1,'real',"Lecture et compréhension des documents techniques","Vocabulaire professionnel"],
+  [1,'real',"Normes, cadre professionnel et environnement","Présentation de la norme NF C 15-100 et ses exigences"],
+  [1,'real',"Normes, cadre professionnel et environnement","Le métier d'électricien"],
+  [1,'real',"Équipements, appareillages et réseaux","Les matériels et appareillages électriques 1"],
+  [1,'real',"Sécurité, risques et habilitations","Les risques professionnels, les EPI et les EPC"],
+  [1,'real',"Conduits, implantation et préparation du chantier","Façonner et implanter des conduits"],
+  [1,'real',"Exercices — mise en pratique","Exercices simple allumage / prise de courant / prise commandée",1],
+  [1,'real',"Exercices — mise en pratique","Exercice double allumage",1],
+  [1,'real',"Exercices — mise en pratique","Exercice va-et-vient",1],
+  [1,'mes' ,"Mesures et contrôles électriques","Les équipements de protection : disjoncteurs différentiels"],
+  // ── LEVEL 2 ────────────────────────────────────────────────────────────
+  [2,'real',"Bases de l'électricité","Le fonctionnement des systèmes électriques : des chaînes d'énergie aux chaînes d'information"],
+  [2,'real',"Équipements, appareillages et réseaux","Le tableau électrique"],
+  [2,'real',"Normes, cadre professionnel et environnement","Gestion des déchets et impact environnemental des installations électriques"],
+  [2,'real',"Sécurité, risques et habilitations","Les habilitations — tronc commun"],
+  [2,'mes' ,"Mise en service","Vérification hors tension"],
+  [2,'mes' ,"Mise en service","Vérification sous tension"],
+  [2,'mes' ,"Mise en service","Réaliser une mise en service"],
+  [2,'mes' ,"Mesures et contrôles électriques","Les appareils de mesure"],
+  [2,'mes' ,"Exercices — mise en pratique","Exercice interrupteur horaire",1],
+  [2,'mes' ,"Exercices — mise en pratique","Exercice sonnerie modulaire et gâche de porte",1],
+  // ── LEVEL 3 ────────────────────────────────────────────────────────────
+  [3,'real',"Confort thermique et gestion du bâtiment","L'éclairage et les systèmes de commande"],
+  [3,'real',"Confort thermique et gestion du bâtiment","Chauffage et isolation thermique"],
+  [3,'real',"Confort thermique et gestion du bâtiment","La climatisation"],
+  [3,'real',"Performance énergétique et régulation","Gestion de la performance énergétique"],
+  [3,'real',"Équipements, appareillages et réseaux","Initiation aux réseaux de communication"],
+  [3,'real',"Exercices — mise en pratique","Exercice contacteur HC/HP",1],
+  [3,'real',"Exercices — mise en pratique","Exercice télérupteur",1],
+  [3,'mes' ,"Exercices — mise en pratique","Exercice détecteur de mouvement",1],
+  [3,'mes' ,"Exercices — mise en pratique","Exercice interrupteur crépusculaire",1],
+  [3,'main',"Maintenance, dépannage et réparations","Diagnostic et correction des erreurs avant la validation finale"],
+  // ── LEVEL 4 ────────────────────────────────────────────────────────────
+  [4,'real',"Lecture et compréhension des documents techniques","Le SLT"],
+  [4,'real',"Performance énergétique et régulation","Régulation et optimisation de la consommation énergétique"],
+  [4,'real',"Sécurité, risques et habilitations","Procédure de consignation et déconsignation des circuits avant intervention"],
+  [4,'mes' ,"Exercices — mise en pratique","Exercice minuterie 3 fils ou 4 fils",1],
+  [4,'main',"Maintenance, dépannage et réparations","Les principes de la maintenance préventive et corrective"],
+  [4,'main',"Maintenance, dépannage et réparations","Méthodes de dépannage en électricité : recherche de panne et correction"],
+  [4,'main',"Maintenance, dépannage et réparations","Détection et réparation des défauts électriques"],
+  [4,'main',"Maintenance, dépannage et réparations","Analyse des causes de dysfonctionnements"],
+  [4,'main',"Maintenance, dépannage et réparations","Remplacement et réparation des composants défectueux"],
+  // ── LEVEL 5 ────────────────────────────────────────────────────────────
+  [5,'real',"Lecture et compréhension des documents techniques","Les schémas électriques en industrie"],
+  [5,'real',"Équipements, appareillages et réseaux","Les moteurs électriques"],
+  [5,'real',"Normes, cadre professionnel et environnement","Communication professionnelle interne"],
+  [5,'real',"Normes, cadre professionnel et environnement","Contexte administratif, juridique de l'acte de construire"],
+  [5,'real',"Sécurité, risques et habilitations","Procédure de consignation et déconsignation des circuits avant intervention"],
+  [5,'mes' ,"Programmation et paramétrage","Démarrage un sens de marche"],
+  [5,'mes' ,"Programmation et paramétrage","Démarrage deux sens de marche"],
+  [5,'mes' ,"Documentation professionnelle","Documentation professionnelle"],
+  [5,'main',"Sécurisation des interventions et traçabilité","Rédaction de rapports d'intervention et traçabilité des opérations de maintenance"],
+  [5,'main',"Sécurisation des interventions et traçabilité","Techniques de communication verbale et non verbale"],
+  [5,'main',"Gestion administrative et relation client","Les documents clients"]
+].map((r,i)=>({id:'t'+String(i+1).padStart(2,'0'),lv:r[0],ph:r[1],dom:r[2],t:r[3],ex:!!r[4]}));
 
-let weeks = load();
-let pending = 1;
+const TOTAL=C.length;
+const N_EX=C.filter(c=>c.ex).length, N_TH=TOTAL-N_EX;
 
-function load(){ try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):[]}catch(e){return []} }
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(weeks))}catch(e){} }
+/* ═══ state ══════════════════════════════════════════════════════════════ */
+const KEY='capTracker.v2', LEGACY_KEY='capTracker.weeks.v1';
+const PACE_WIN=4;                      // rolling window, weeks
+const DEF={
+  startDate:'2026-09-01',
+  examDate:'2027-05-15',
+  stageStart:'2027-01-04',
+  stageEnd:'2027-06-30',
+  revisionWeeks:4,
+  applyLead:8,
+  stageFactor:0.4,
+  done:{},                             // topic id -> 'YYYY-MM-DD'
+  pse:null,
+  open:{}                              // level -> bool
+};
+let S=load();
 
-function cum(){ return BASE + weeks.reduce((a,b)=>a+b,0); }
-function pace(){ return weeks.length? (cum()-BASE)/weeks.length : 0; }
-function fmtDate(d){ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
-
-function render(){
-  const c=cum(), p=pace(), remaining=TOTAL-c, w=weeks.length;
-  document.getElementById('cum').textContent=c;
-
-  // pace
-  document.getElementById('pace').textContent = w? p.toFixed(1) : '—';
-
-  // projected finish
-  let projWk=null;
-  if(p>0 && remaining>0){ projWk = w + remaining/p; }
-  const finishEl=document.getElementById('finish');
-  if(remaining<=0){ finishEl.textContent='Done'; }
-  else if(projWk){ const d=new Date(START.getTime()+projWk*7*864e5); finishEl.textContent=fmtDate(d); }
-  else finishEl.textContent='—';
-
-  // need/week to still hit Nov (from now)
-  const remWeeksNov = WK_NOV - w;
-  const needEl=document.getElementById('needed');
-  if(remaining<=0) needEl.textContent='✓';
-  else if(remWeeksNov>0) needEl.textContent=(remaining/remWeeksNov).toFixed(1);
-  else needEl.textContent='—';
-
-  // status pill
-  const pill=document.getElementById('pill');
-  pill.className='pill';
-  if(remaining<=0){ pill.classList.add('g'); pill.textContent='Theory complete'; }
-  else if(!w){ pill.classList.add('n'); pill.textContent='Log your first week'; }
-  else if(projWk<=WK_OCT){ pill.classList.add('g'); pill.textContent='On track · October'; }
-  else if(projWk<=WK_NOV){ pill.classList.add('a'); pill.textContent='On track · November'; }
-  else { pill.classList.add('r'); pill.textContent='Behind target'; }
-
-  drawChart();
-  drawWeeks();
-  document.getElementById('totalWeeks').textContent = w? w+(w===1?' week':' weeks') : '';
+function load(){
+  let s;
+  try{ s=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ s=null; }
+  return Object.assign({},DEF,s||{},{done:(s&&s.done)||{},open:(s&&s.open)||{}});
 }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 
-function drawChart(){
-  const W=360,H=220, padL=26,padR=10,padT=10,padB=22;
-  const maxWk=Math.max(WK_NOV+2, weeks.length+1);
-  const x=wk=> padL + (wk/maxWk)*(W-padL-padR);
-  const y=v=> H-padB - (v/TOTAL)*(H-padT-padB);
-  let s='';
-  // grid: goal line at 46
-  s+=`<line x1="${padL}" y1="${y(TOTAL)}" x2="${W-padR}" y2="${y(TOTAL)}" stroke="var(--dimmer)" stroke-width="1" stroke-dasharray="2 3"/>`;
-  s+=`<text x="${W-padR}" y="${y(TOTAL)-4}" fill="var(--dimmer)" font-size="8" text-anchor="end" font-family="JetBrains Mono">46 GOAL</text>`;
-  // axis baseline
-  s+=`<line x1="${padL}" y1="${y(0)}" x2="${W-padR}" y2="${y(0)}" stroke="var(--line)" stroke-width="1"/>`;
-  s+=`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${y(0)}" stroke="var(--line)" stroke-width="1"/>`;
-  // y ticks
-  [0,23,46].forEach(v=>{ s+=`<text x="${padL-5}" y="${y(v)+3}" fill="var(--dim)" font-size="8" text-anchor="end" font-family="JetBrains Mono">${v}</text>`;});
-  // target lines from (0,BASE)
-  s+=`<line x1="${x(0)}" y1="${y(BASE)}" x2="${x(WK_OCT)}" y2="${y(TOTAL)}" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
-  s+=`<line x1="${x(0)}" y1="${y(BASE)}" x2="${x(WK_NOV)}" y2="${y(TOTAL)}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
-  // x tick labels at target weeks
-  s+=`<text x="${x(WK_OCT)}" y="${H-7}" fill="var(--green)" font-size="8" text-anchor="middle" font-family="JetBrains Mono">OCT</text>`;
-  s+=`<text x="${x(WK_NOV)}" y="${H-7}" fill="var(--amber)" font-size="8" text-anchor="middle" font-family="JetBrains Mono">NOV</text>`;
-  // actual line
-  let pts=[[0,BASE]]; let run=BASE;
-  weeks.forEach((c,i)=>{ run+=c; pts.push([i+1,run]); });
-  const poly=pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' ');
-  s+=`<polyline points="${poly}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  // projection (faint) from last actual to 46
-  const last=pts[pts.length-1], p=pace();
-  if(p>0 && last[1]<TOTAL){
-    const projWk=last[0]+(TOTAL-last[1])/p;
-    s+=`<line x1="${x(last[0])}" y1="${y(last[1])}" x2="${x(projWk)}" y2="${y(TOTAL)}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="2 4" opacity=".45"/>`;
+/* ═══ date helpers ═══════════════════════════════════════════════════════ */
+const WK=7*864e5;
+function D(s){ const p=String(s).split('-').map(Number); return new Date(p[0],p[1]-1,p[2],12,0,0); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function today(){ return D(iso(new Date())); }
+function wks(a,b){ return (b-a)/WK; }
+function addW(d,w){ return new Date(d.getTime()+w*WK); }
+function fmt(d){ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+function fmtY(d){ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}); }
+function n1(x){ return (Math.round(x*10)/10).toFixed(1); }
+
+/* ═══ derived ════════════════════════════════════════════════════════════ */
+const doneIds =()=>Object.keys(S.done).filter(id=>S.done[id]);
+const doneCount=()=>C.filter(c=>S.done[c.id]).length;
+const lvlItems =lv=>C.filter(c=>c.lv===lv);
+
+function paceNow(){
+  const ds=C.filter(c=>S.done[c.id]).map(c=>D(S.done[c.id])).sort((a,b)=>a-b);
+  if(ds.length<2) return null;
+  const t=today(), span=wks(ds[0],t);
+  if(span<1) return null;                          // not enough history to be honest
+  if(span>=PACE_WIN){
+    const cut=addW(t,-PACE_WIN);
+    return ds.filter(d=>d>=cut).length/PACE_WIN;   // rolling
   }
-  // dots
-  pts.forEach(p=>{ s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3" fill="var(--bg)" stroke="var(--acc)" stroke-width="2"/>`; });
-  document.getElementById('chart').innerHTML=s;
+  return ds.length/span;                            // early days: overall
 }
 
-function drawWeeks(){
-  const el=document.getElementById('weekList');
-  if(!weeks.length){ el.innerHTML='<div class="empty">No weeks logged yet.<br>End of each week, log how many cours you finished.</div>'; return; }
-  let run=BASE,html='';
-  weeks.forEach((c,i)=>{ run+=c;
-    html+=`<div class="wk"><span class="wknum">WEEK ${String(i+1).padStart(2,'0')}</span>
-      <span class="wkval">+${c} <span style="color:var(--dim);font-weight:400;font-size:11px">→ ${run}/46</span></span>
-      <button class="del" data-i="${i}">×</button></div>`;
+function project(){
+  const t=today(), rem=TOTAL-doneCount(), p=paceNow();
+  const stage=D(S.stageStart), exam=D(S.examDate);
+  const theoryDL=addW(exam,-S.revisionWeeks);
+  const f=S.stageFactor;
+  const wPre =Math.max(0,wks(t,stage));
+  const wPost=Math.max(0,wks(Math.max(stage,t),theoryDL));
+  const capacity=wPre+f*wPost;
+
+  let finish=null;                                  // Date | 'done' | null
+  if(rem<=0) finish='done';
+  else if(p>0){
+    const pre=p*wPre;
+    finish = pre>=rem ? addW(t,rem/p) : addW(stage,(rem-pre)/(p*f));
+  }
+  const atStage = p>0 ? Math.min(TOTAL, doneCount()+p*wPre) : doneCount();
+
+  return {
+    rem, p, finish, stage, exam, theoryDL, wPre, wPost, atStage,
+    needPre : rem>0&&wPre>0     ? rem/wPre    : null,   // all of it before January
+    needReq : rem>0&&capacity>0 ? rem/capacity : null   // enough of it to revise in time
+  };
+}
+
+function verdict(j){
+  if(j.rem<=0)              return ['g','Plan complete'];
+  if(j.p==null)             return ['n','Tick two topics a week apart'];
+  if(j.p<=0)                return ['r','Stalled — nothing in '+PACE_WIN+' weeks'];
+  if(j.finish<=j.stage)     return ['g','Clear before the internship'];
+  if(j.finish<=j.theoryDL)  return ['g','Done before revision'];
+  if(j.finish<=j.exam)      return ['a','Tight — eats your revision'];
+  return ['r','Finishing after the exam'];
+}
+
+/* ═══ render ═════════════════════════════════════════════════════════════ */
+function render(){
+  const j=project(), done=doneCount();
+
+  document.getElementById('cum').textContent=done;
+  document.getElementById('totalOf').textContent='/'+TOTAL;
+  document.getElementById('cTheory').textContent=C.filter(c=>!c.ex&&S.done[c.id]).length+'/'+N_TH;
+  document.getElementById('cPrac').textContent  =C.filter(c=> c.ex&&S.done[c.id]).length+'/'+N_EX;
+  const pseEl=document.getElementById('cPse');
+  pseEl.textContent=S.pse?'✓':'—';
+  pseEl.style.color=S.pse?'var(--green)':'';
+
+  const [cls,txt]=verdict(j);
+  const pill=document.getElementById('pill');
+  pill.className='pill '+cls; pill.textContent=txt;
+
+  document.getElementById('pace').textContent = j.p!=null?n1(j.p):'—';
+  const fEl=document.getElementById('finish');
+  fEl.className='v '+(cls==='n'?'':cls);
+  fEl.textContent = j.finish==='done'?'Done' : j.finish?fmt(j.finish):'—';
+  const nEl=document.getElementById('needed');
+  nEl.className='v acc';
+  nEl.textContent = j.rem<=0?'✓' : j.needReq!=null?n1(j.needReq):'—';
+
+  renderSqueeze(j); drawChart(j); renderMiles(j); renderNext(); renderLevels(); renderSettings();
+  document.getElementById('planCount').textContent=done+' of '+TOTAL;
+  document.getElementById('pseRow').classList.toggle('on',!!S.pse);
+}
+
+function renderSqueeze(j){
+  const set=(id,v)=>document.getElementById(id).innerHTML=v;
+  set('sqPre', (j.needPre!=null?n1(j.needPre):'—')+'<small>/wk</small>');
+  set('sqReq', (j.needReq!=null?n1(j.needReq):'—')+'<small>/wk</small>');
+  document.getElementById('sqPreW').textContent=
+    j.wPre>0 ? Math.round(j.wPre)+' weeks left before '+fmt(j.stage) : 'the internship has started';
+  document.getElementById('sqReqW').textContent=
+    'counting the internship at '+Math.round(S.stageFactor*100)+'% pace';
+  set('sqAt', Math.round(j.atStage)+'<small> /'+TOTAL+'</small>');
+
+  const left=TOTAL-Math.round(j.atStage);
+  let note;
+  if(j.rem<=0) note='The plan is done. Everything from here is revision and the bench.';
+  else if(j.p==null) note='Tick topics as you finish them and this fills in. Two ticks a week apart is enough to start projecting.';
+  else if(j.p<=0) note='Nothing ticked in the last '+PACE_WIN+' weeks, so there is no pace to project from. The two rates above are what it now takes.';
+  else if(left<=0) note='At this pace you finish the whole plan before you start. Everything after January is revision — that is the position you want.';
+  else note='At this pace you walk into the internship with <b>'+left+' topics still open</b>, and you have to clear them at '+
+            n1(S.stageFactor*j.p)+'/wk around a full-time placement — with the exam landing mid-way through it.';
+  document.getElementById('sqNote').innerHTML=note;
+}
+
+function drawChart(j){
+  const W=360,H=240,padL=26,padR=12,padT=12,padB=32;
+  const anchor=(()=>{
+    const ds=C.filter(c=>S.done[c.id]).map(c=>D(S.done[c.id])).sort((a,b)=>a-b);
+    const a=D(S.startDate);
+    return ds.length&&ds[0]<a?ds[0]:a;
+  })();
+  const t=today();
+  const ends=[wks(anchor,j.exam), wks(anchor,t)];
+  if(j.finish instanceof Date) ends.push(wks(anchor,j.finish));
+  const maxWk=Math.max.apply(null,ends)+1.5;
+  const x=w=>padL+(Math.max(0,Math.min(w,maxWk))/maxWk)*(W-padL-padR);
+  const y=v=>H-padB-(v/TOTAL)*(H-padT-padB);
+  const wk=d=>wks(anchor,d);
+  let s='';
+
+  // goal + axes
+  s+=`<line x1="${padL}" y1="${y(TOTAL)}" x2="${W-padR}" y2="${y(TOTAL)}" stroke="var(--dimmer)" stroke-width="1" stroke-dasharray="2 3"/>`;
+  s+=`<text x="${W-padR}" y="${y(TOTAL)-4}" fill="var(--dimmer)" font-size="8" text-anchor="end" font-family="JetBrains Mono">${TOTAL} PLAN</text>`;
+  s+=`<line x1="${padL}" y1="${y(0)}" x2="${W-padR}" y2="${y(0)}" stroke="var(--line)"/>`;
+  s+=`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${y(0)}" stroke="var(--line)"/>`;
+  [0,Math.round(TOTAL/2),TOTAL].forEach(v=>{
+    s+=`<text x="${padL-5}" y="${y(v)+3}" fill="var(--dim)" font-size="8" text-anchor="end" font-family="JetBrains Mono">${v}</text>`;});
+
+  // internship band
+  const bs=x(wk(j.stage)), be=x(wk(D(S.stageEnd)));
+  if(be>bs) s+=`<rect x="${bs}" y="${padT}" width="${be-bs}" height="${y(0)-padT}" fill="var(--green)" opacity=".055"/>`;
+
+  // milestone verticals
+  const marks=[
+    [wk(addW(j.stage,-S.applyLead)),'APPLY','var(--acc)'],
+    [wk(j.stage),                   'STAGE','var(--green)'],
+    [wk(j.theoryDL),                'REVISE','var(--amber)'],
+    [wk(j.exam),                    'EXAM','var(--red)']
+  ];
+  marks.forEach((m,i)=>{
+    if(m[0]<0||m[0]>maxWk) return;
+    s+=`<line x1="${x(m[0])}" y1="${padT}" x2="${x(m[0])}" y2="${y(0)}" stroke="${m[2]}" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>`;
+    s+=`<text x="${x(m[0])}" y="${H-(i%2?6:18)}" fill="${m[2]}" font-size="7.5" text-anchor="middle" font-family="JetBrains Mono" opacity=".9">${m[1]}</text>`;
   });
-  el.innerHTML=html;
-  el.querySelectorAll('.del').forEach(b=>b.onclick=()=>{ weeks.splice(+b.dataset.i,1); save(); render(); });
+
+  // required line — two slopes, bending at the internship
+  if(j.rem>0&&j.needReq!=null){
+    const dn=doneCount(), r=j.needReq;
+    const mid=Math.min(TOTAL,dn+r*j.wPre);
+    s+=`<polyline points="${x(wk(t))},${y(dn)} ${x(wk(j.stage))},${y(mid)} ${x(wk(j.theoryDL))},${y(TOTAL)}" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".75"/>`;
+  }
+
+  // actual
+  const pts=[[0,0]]; let run=0;
+  C.filter(c=>S.done[c.id]).map(c=>D(S.done[c.id])).sort((a,b)=>a-b)
+   .forEach(d=>{ run++; pts.push([wk(d),run]); });
+  const nReal=pts.length-1;                                           // dots mark completions only
+  if(pts.length>1&&wk(t)>pts[pts.length-1][0]) pts.push([wk(t),run]);  // flat line up to today
+  s+=`<polyline points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // projection — bends at the internship too
+  if(j.finish instanceof Date&&j.p>0){
+    const dn=doneCount(), sw=wk(j.stage), fw=wk(j.finish), nw=wk(t);
+    const seg = fw<=sw ? [[nw,dn],[fw,TOTAL]]
+                       : [[nw,dn],[sw,Math.min(TOTAL,dn+j.p*j.wPre)],[fw,TOTAL]];
+    s+=`<polyline points="${seg.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="2 4" opacity=".5"/>`;
+  }
+  pts.slice(1,1+nReal).forEach(p=>{ s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.4" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.8"/>`; });
+
+  document.getElementById('chart').innerHTML=s;
+  document.getElementById('trajRange').textContent=fmt(anchor)+' → '+fmtY(j.exam);
 }
 
-// stepper
-function setPending(v){ pending=Math.max(0,v); document.getElementById('wkInput').textContent=pending; }
-document.getElementById('minus').onclick=()=>setPending(pending-1);
-document.getElementById('plus').onclick=()=>setPending(pending+1);
-document.getElementById('log').onclick=()=>{ weeks.push(pending); save(); setPending(1); render(); };
-document.getElementById('reset').onclick=()=>{ if(confirm('Reset all logged weeks? This cannot be undone.')){ weeks=[]; save(); render(); } };
+function renderMiles(j){
+  const t=today();
+  const rows=[
+    ['Apply for the internship', addW(j.stage,-S.applyLead), 'send applications'],
+    ['Internship starts',        j.stage,                    'pace drops to '+Math.round(S.stageFactor*100)+'%'],
+    ['Plan finished',            j.theoryDL,                 'to leave '+S.revisionWeeks+' weeks of revision'],
+    ['Exam',                     j.exam,                     'during the internship']
+  ];
+  let hot=false;
+  document.getElementById('miles').innerHTML=rows.map(r=>{
+    const w=wks(t,r[1]), past=w<0;
+    const isHot=!past&&!hot; if(isHot) hot=true;
+    return `<div class="mile${isHot?' hot':''}${past?' past':''}">
+      <div class="ml"><div class="mn">${r[0]}</div><div class="md">${r[2]}</div></div>
+      <div class="mr">${past?'passed':Math.round(w)+' wk'}<small>${fmtY(r[1])}</small></div></div>`;
+  }).join('');
+}
 
+function renderNext(){
+  const up=C.filter(c=>!S.done[c.id]).slice(0,3);
+  const el=document.getElementById('next');
+  if(!up.length){ el.innerHTML='<div style="padding:8px 0 14px;text-align:center;font-size:11px;color:var(--dim)">Every topic ticked. Revise.</div>'; return; }
+  el.innerHTML=up.map(c=>`<div class="nextRow row${c.ex?' ex':''}" data-id="${c.id}">
+      <div class="tick">✓</div>
+      <div class="nt">${c.t}${c.ex?'<span class="badge">bench</span>':''}
+        <div class="nm">Niveau ${c.lv} · ${c.dom}</div></div></div>`).join('');
+}
+
+function renderLevels(){
+  const host=document.getElementById('levels');
+  let html='';
+  for(let lv=1;lv<=5;lv++){
+    const items=lvlItems(lv), n=items.filter(c=>S.done[c.id]).length;
+    const pct=Math.round(n/items.length*100);
+    const open=S.open[lv];
+    html+=`<div class="lvl${open?' open':''}${n===items.length?' done':''}">
+      <div class="lvlHead" data-lv="${lv}">
+        <div class="lh"><div class="ln">Niveau ${lv}</div>
+          <div class="lc">${n}/${items.length} · ${pct}%</div>
+          <div class="bar"><i style="width:${pct}%"></i></div></div>
+        <div class="lx">›</div></div>
+      <div class="lvlBody">`;
+    let ph=null, dom=null;
+    items.forEach(c=>{
+      if(c.ph!==ph){ ph=c.ph; dom=null; html+=`<div class="phase">${PHASES[ph]}</div>`; }
+      if(c.dom!==dom){ dom=c.dom; html+=`<div class="dom">${dom}</div>`; }
+      const d=S.done[c.id];
+      html+=`<div class="row${d?' on':''}${c.ex?' ex':''}" data-id="${c.id}">
+        <div class="tick">✓</div>
+        <div class="t">${c.t}${c.ex?'<span class="badge">bench</span>':''}</div>
+        ${d?`<div class="when" data-when="${c.id}">${fmt(D(d))}</div>`:''}</div>`;
+    });
+    html+='</div></div>';
+  }
+  host.innerHTML=html;
+}
+
+function renderSettings(){
+  document.getElementById('setExam').value=S.examDate;
+  document.getElementById('setStageStart').value=S.stageStart;
+  document.getElementById('setStageEnd').value=S.stageEnd;
+  document.getElementById('setRev').value=S.revisionWeeks;
+  document.getElementById('setLead').value=S.applyLead;
+  document.getElementById('setFactor').value=Math.round(S.stageFactor*100);
+  document.getElementById('setFactorV').textContent=Math.round(S.stageFactor*100)+'%';
+}
+
+/* ═══ interaction ════════════════════════════════════════════════════════ */
+let toastT;
+function toast(m){
+  const el=document.getElementById('toast');
+  el.textContent=m; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),1600);
+}
+
+function toggle(id){
+  if(S.done[id]) delete S.done[id]; else S.done[id]=iso(new Date());
+  save(); render();
+}
+
+document.addEventListener('click',e=>{
+  const when=e.target.closest('[data-when]');
+  if(when){
+    e.stopPropagation();
+    const id=when.dataset.when;
+    const v=prompt('Date finished (YYYY-MM-DD):',S.done[id]);
+    if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v.trim())){ S.done[id]=v.trim(); save(); render(); }
+    else if(v!==null) toast('Use YYYY-MM-DD');
+    return;
+  }
+  const head=e.target.closest('.lvlHead');
+  if(head){ const lv=head.dataset.lv; S.open[lv]=!S.open[lv]; save(); render(); return; }
+  if(e.target.closest('#pseRow')){ S.pse=S.pse?null:iso(new Date()); save(); render(); return; }
+  const row=e.target.closest('.row[data-id],.nextRow[data-id]');
+  if(row) toggle(row.dataset.id);
+});
+
+const bind=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
+bind('setExam','change',e=>{ if(e.target.value){ S.examDate=e.target.value; save(); render(); }});
+bind('setStageStart','change',e=>{ if(e.target.value){ S.stageStart=e.target.value; save(); render(); }});
+bind('setStageEnd','change',e=>{ if(e.target.value){ S.stageEnd=e.target.value; save(); render(); }});
+bind('setRev','change',e=>{ S.revisionWeeks=Math.max(0,+e.target.value||0); save(); render(); });
+bind('setLead','change',e=>{ S.applyLead=Math.max(0,+e.target.value||0); save(); render(); });
+bind('setFactor','input',e=>{
+  S.stageFactor=+e.target.value/100;
+  document.getElementById('setFactorV').textContent=e.target.value+'%';
+  save(); render();
+});
+
+bind('btnExport','click',()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='cap-tracker-'+iso(new Date())+'.json';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Exported');
+});
+bind('btnImport','click',()=>document.getElementById('fileIn').click());
+bind('fileIn','change',async e=>{
+  const f=e.target.files[0]; e.target.value='';
+  if(!f) return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o||typeof o!=='object'||!o.done) throw new Error('bad file');
+    S=Object.assign({},DEF,o,{done:o.done||{},open:o.open||{}});
+    save(); render(); toast('Imported');
+  }catch(err){ toast('Could not read that file'); }
+});
+bind('reset','click',()=>{
+  if(!confirm('Reset every tick and every date? This cannot be undone.')) return;
+  S=Object.assign({},DEF,{done:{},open:{}}); save(); render(); toast('Reset');
+});
+
+/* legacy weekly log — preserved, never migrated: a weekly count cannot be
+   attributed to specific topics, and guessing would poison the timeline. */
+(function legacy(){
+  let w=null;
+  try{ w=JSON.parse(localStorage.getItem(LEGACY_KEY)||'null'); }catch(e){}
+  if(!Array.isArray(w)||!w.length) return;
+  const el=document.getElementById('legacy');
+  el.style.display='block';
+  el.innerHTML='<b>Old weekly log found</b> — '+w.length+' weeks, '+w.reduce((a,b)=>a+b,0)+
+    ' cours. Left untouched in storage under <code>'+LEGACY_KEY+'</code>. It is not migrated: a weekly count '+
+    'cannot be attributed to specific topics. Tick what you have actually finished below.'+
+    '<br><button id="legacyX">Dismiss</button>';
+  document.getElementById('legacyX').onclick=()=>{ el.style.display='none'; };
+})();
+
+if(!Object.keys(S.open).length){                 // open the first unfinished level
+  const lv=(C.find(c=>!S.done[c.id])||{lv:1}).lv;
+  S.open[lv]=true;
+}
 render();
 </script>
 </body>
